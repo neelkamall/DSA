@@ -1,9 +1,9 @@
 class Solution(object):
     def runningSum(self, nums):
-        current_sum = 0
-        result = []
+        sum = 0
+        ans = []
         for num in nums:
-            current_sum += num
-            result.append(current_sum)
-        return result
+            sum += num
+            ans.append(sum)
+        return ans    
         
