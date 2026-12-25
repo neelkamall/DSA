@@ -1,17 +1,17 @@
 class Solution(object):
     def minSubArrayLen(self, target, nums):
-        
-      left = 0
-      current_sum = 0
-      min_len = float('inf')
+        if sum(nums)<target:
+            return 0
 
-      for right in range(len(nums)):
-        current_sum += nums[right]
+        left = 0
+        total = 0
+        best = len(nums)
+        for right in range(len(nums)):
+            total += nums[right]
 
-        while current_sum >= target:
-          min_len = min(min_len, right - left + 1)
-          current_sum -= nums[left]
-          left += 1
-
-      return min_len if min_len != float('inf') else 0
+            while total >= target:
+                best = min(best, right - left + 1)
+                total -= nums[left]
+                left += 1
+        return best        
         
