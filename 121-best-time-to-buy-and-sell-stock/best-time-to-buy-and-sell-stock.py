@@ -1,16 +1,12 @@
 class Solution(object):
     def maxProfit(self, prices):
-        min_price = prices[0]
-        max_profit = 0
-
-        for price in prices:
-            if price < min_price:
-                min_price = price
-
-            current_profit = price - min_price
-
-            if current_profit > max_profit:
-                max_profit = current_profit
-
-        return max_profit
+        left = 0
+        best = 0
+        for right in range(1, len(prices)):
+            if prices[left] > prices[right]:
+                left = right
+            else:
+                best = max(best, prices[right] - prices[left])    
+        return best        
+        
         
