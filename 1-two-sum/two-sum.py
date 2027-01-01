@@ -1,9 +1,9 @@
 class Solution:
     def twoSum(self, nums, target):
         seen = {}
-        for i, num in enumerate(nums):
-            partner = target - num
-            if partner in seen:
-                return [seen[partner], i]
-            seen[num] = i
-        return []
+        for i, j in enumerate(nums):
+            need = target - j
+            if need in seen:
+                return [seen[need], i]
+            seen[j] = i      
+
